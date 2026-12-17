@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every choice of positive integers $m,n,k$ with $m>n$ and $nk\\ge 3$",
+      "id": "parameters",
+      "lean_fragment": "  ∀ m n k : Nat, 0 < m → 0 < n → 0 < k → n < m → 3 ≤ n * k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cyclic progression of length $\\ell$ modulo $N$ is an $\\ell$-element set of residues of the form $\\{t+id\\pmod N:0\\le i<\\ell\\}$.",
+      "id": "progression-set",
+      "lean_fragment": "def liber51Position {N L : Nat} (base : Fin N) (d : Nat) (i : Fin L) : Fin N :=\n  ⟨(base.val + i.val * d) % N, Nat.mod_lt _ (Nat.zero_lt_of_lt base.isLt)⟩\n\n/-- The step lies strictly between zero and half the modulus and lists exactly A. -/\ndef liber51ValidStep {N : Nat} (L : Nat) (A : Set (Fin N)) (d : Nat) : Prop :=\n  0 < d ∧ 2 * d < N ∧ ∃ base : Fin N,\n    Function.Injective (liber51Position (L := L) base d) ∧\n      A = {x | ∃ i : Fin L, liber51Position base d i = x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its common difference is the least positive integer $d<N/2$ giving that same set, with the base $t$ allowed to vary.",
+      "id": "least-step",
+      "lean_fragment": "def liber51ValidStep {N : Nat} (L : Nat) (A : Set (Fin N)) (d : Nat) : Prop :=\n  0 < d ∧ 2 * d < N ∧ ∃ base : Fin N,\n    Function.Injective (liber51Position (L := L) base d) ∧\n      A = {x | ∃ i : Fin L, liber51Position base d i = x}\n\n/-- The minimum compares all valid steps for A, with a fresh choice of base. -/\ndef liber51LeastStep {N : Nat} (L : Nat) (A : Set (Fin N)) (d : Nat) : Prop :=\n  liber51ValidStep L A d ∧ ∀ e : Nat, liber51ValidStep L A e → d ≤ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $D(N,\\ell)$ consists of the values $\\gcd(d,\\ell)$ obtained from these least common differences across all such sets.",
+      "id": "gcd-set",
+      "lean_fragment": "def liber51LeastStep {N : Nat} (L : Nat) (A : Set (Fin N)) (d : Nat) : Prop :=\n  liber51ValidStep L A d ∧ ∀ e : Nat, liber51ValidStep L A e → d ≤ e\n\ndef liber51Gcds (N L : Nat) : Set Nat :=\n  {g | ∃ (A : Set (Fin N)) (d : Nat), liber51LeastStep L A d ∧ Nat.gcd d L = g}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice of positive integers $m,n,k$ with $m>n$ and $nk\\ge 3$, is $D(mk,nk)=\\{g\\in\\mathbb{Z}_{>0}:1\\le g\\le m,\\ g\\mid nk\\}$?",
+      "id": "set-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m n k : Nat, 0 < m → 0 < n → 0 < k → n < m → 3 ≤ n * k →\n    liber51Gcds (m * k) (n * k) = {g | 1 ≤ g ∧ g ≤ m ∧ g ∣ n * k}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-821776c62a872af3220725874dd88bfe3666c1a6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement encodes each progression as a set of distinct residues and minimizes the step over all bases that give that set. The cited counterexample shows why the proposed divisor two is missing at modulus twelve and length eight.",
+      "credit": "Benjamin Liber posed Conjecture 5.1 and proved the divisible-modulus formula in Lemma 2.3. Liber credits Kenneth Berglund with the necessary period bound used in Lemma 2.2. Trureturing supplied the counterexample at modulus twelve and length eight.",
+      "motivation": "Knowing which greatest common divisors occur helps organize the cyclic progressions that a set must avoid. Liber had a formula for moduli that are multiples of the progression length and asked how far it would extend.",
+      "statement": "For every choice of positive integers $m,n,k$ with $m>n$ and $nk\\ge 3$, is $D(mk,nk)=\\{g\\in\\mathbb{Z}_{>0}:1\\le g\\le m,\\ g\\mid nk\\}$?",
+      "title": "Liber’s Conjecture 5.1 on cyclic progression steps"
+    },
+    "zh": {
+      "contribution": "Lean 形式化把循环等差数列表示为由互异剩余类组成的集合，并在能表示同一集合的所有起点中比较公差。所引反例说明，模数为十二、长度为八时，猜想列出的因数二为何无法出现。",
+      "credit": "Benjamin Liber 提出猜想 5.1，并在引理 2.3 中证明了模数是长度整数倍时的公式。Liber 将引理 2.2 中周期界的必要性归功于 Kenneth Berglund。Trureturing 给出了模数为十二、长度为八的反例。",
+      "motivation": "了解最小公差与长度的最大公约数可以取哪些值，有助于梳理一个集合需要避开的循环等差数列。Liber 已经得到模数是长度整数倍时的公式，因而提出了推广这一公式的猜想。",
+      "statement": "对任意满足 $m>n$ 且 $nk\\ge 3$ 的正整数 $m,n,k$，是否总有 $D(mk,nk)=\\{g\\in\\mathbb{Z}_{>0}:1\\le g\\le m,\\ g\\mid nk\\}$？",
+      "title": "Liber 关于循环等差数列公差的猜想 5.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-230616-3118-LiberConjecture51CyclicProgressionSteps",
+  "review_scope": {
+    "boundary_cases": "Zeros among m, n or k and n ≥ m are excluded by the implications. The source only defines the progression for lengths at least three, which the target enforces at L = n·k. Thus N = m·k ≥ 4. The k = 1 case is included when n ≥ 3, k = 2 is included when n ≥ 2, and n = 1 is included when k ≥ 3. A step zero or congruent to zero repeats immediately. For even N, d = N/2 repeats at indices 0 and 2. For odd N, 2d < N keeps d = ⌊N/2⌋. The gcd candidate 0 is excluded by positivity and g = m is included when it divides n·k. Helper values at degenerate inputs outside the target impose no extra claim. For N ≤ 2 the strict step bound has no positive solution, and for L > N injectivity is impossible. For N ≥ 3 the helper accepts the empty image at L = 0 and singletons at L = 1, each with least step 1. At L = 2 the helper still applies the strict bound, so an antipodal pair at even N has no witness. At L = N ≥ 3 the full residue set has least step 1. All of these helper cases lie outside the conjecture.",
+    "correspondence": {
+      "conclusion": "For every admissible triple, equality of the set of attainable gcds and the set of positive divisors of n·k at most m. The Lean proposition fixes the positive direction of the conjecture. Its negation gives a negative answer.",
+      "correspondence": "The frozen English README and both catalog translations state the same question and the same least-step definition. Fin N models the residues, Fin L models the index interval, injectivity plus exact image captures the cardinality and set conditions, and the minimum ranges over all representations of that same set. The Lean equality compares both sets of natural numbers.",
+      "definitions": "Section 1.1, p. 1 defines a progression as an ℓ-element residue set {t+i·d mod N : 0 ≤ i < ℓ}, with possibly different bases for different representations, and chooses the least positive d < N/2 representing it. Section 1.3, p. 2 collects gcd(d,ℓ) across those least steps. https://arxiv.org/pdf/2509.07926v2#page=1 https://arxiv.org/pdf/2509.07926v2#page=2",
+      "hypotheses": "m, n and k are positive integers, n < m, and 3 ≤ n·k. N = m·k and ℓ = n·k, so 3 ≤ ℓ < N. No relative primality, n > 1, k > 1, or n ∣ m is required.",
+      "reviewer": "site-review-kLDC_t4qI3rkmDJDtYu2SiilzUOqI0FFajUUMTfRN-M",
+      "scope": "The one numbered conjecture has a single set equality. The same version independently proposes improving Theorem 1.3 by reducing the hitting set F, with potential improvements to the chromatic upper bounds, and extending independence and chromatic bounds to b(mk,nk) and χ(mk,nk). These are distinct unnumbered research directions in §5, p. 12, first and second paragraphs. The author specifies an exact proposition for the gcd question alone. https://arxiv.org/pdf/2509.07926v2#page=12",
+      "source_statement": "Benjamin Liber, On the Independence Numbers of the Cyclic Van der Waerden Hypergraphs, arXiv:2509.07926v2, §5, p. 12. The displayed statement is “Conjecture 5.1. D(mk, nk) = {1 ≤ g ≤ m : g | nk}.” The preceding paragraph binds m, n, k ∈ ℤ⁺ with m > n and nk ≥ 3. https://arxiv.org/pdf/2509.07926v2#page=12"
+    },
+    "dependencies": "The mathematical reading uses §§1.1 and 1.3 for definitions and §5 for the hypotheses and equation. Lemmas 2.2 and 2.3 are context. The target imports Mathlib.Data.Set.Defs and uses numeric residue representatives, natural gcd and divisibility, with no dependency on a Trureturing declaration. The pinned prior-solution citation declares result : ¬ claim at line 63. Its hypothesis range and equality direction apply to this target. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S0/Certificates/Combinatorics/LiberCyclicProgressionRefutation.lean#L17-L71",
+    "domains": "All m, n, k, steps and gcd candidates are naturals. Positivity recovers the paper’s positive-integer parameters and steps. Fin N provides the unique nonnegative representatives of ℤ/Nℤ, and Fin L enumerates precisely 0 through L−1. A ranges over all sets of residues.",
+    "nonvacuity": "For every admissible triple, base 0 and step 1 list the distinct residues 0 through L−1. The strict step bound holds since N ≥ 4, and 1 is already the smallest positive step. Thus 1 belongs to both sides. For an admissible unequal instance, (m,n,k) = (3,2,4) gives (N,L) = (12,8), with 2 present only on the proposed right side.",
+    "preparer": "site-publication-821776c62a872af3220725874dd88bfe3666c1a6",
+    "reviewer": "site-review-kLDC_t4qI3rkmDJDtYu2SiilzUOqI0FFajUUMTfRN-M",
+    "source_sha256": "ca32337d3febf36313795ec86d22401ef472779f4a369fe8d19862a118bc4f49",
+    "target_digest": "4df98deccde06569860fe5944909c2d1997d9a79e3ef83a0becb82958a5f84e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Liber"
+    ],
+    "locator": "arXiv:2509.07926v2, Section 5, Conjecture 5.1, p. 12",
+    "path": "README.md",
+    "prior_credit": "Benjamin Liber posed the conjecture and proved the specialization with the second parameter equal to one. The period bound is credited to Kenneth Berglund. Trureturing proved a counterexample in a cyclic group with twelve elements, where the alleged step would repeat a residue before eight positions.",
+    "revision": "821776c62a872af3220725874dd88bfe3666c1a6",
+    "sha256": "ca32337d3febf36313795ec86d22401ef472779f4a369fe8d19862a118bc4f49"
+  },
+  "source_digest": "ca32337d3febf36313795ec86d22401ef472779f4a369fe8d19862a118bc4f49",
+  "sources": {
+    "README.md": {
+      "sha256": "ca32337d3febf36313795ec86d22401ef472779f4a369fe8d19862a118bc4f49"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Defs\n\ndef liber51Position {N L : Nat} (base : Fin N) (d : Nat) (i : Fin L) : Fin N :=\n  ⟨(base.val + i.val * d) % N, Nat.mod_lt _ (Nat.zero_lt_of_lt base.isLt)⟩\n\n/-- The step lies strictly between zero and half the modulus and lists exactly A. -/\ndef liber51ValidStep {N : Nat} (L : Nat) (A : Set (Fin N)) (d : Nat) : Prop :=\n  0 < d ∧ 2 * d < N ∧ ∃ base : Fin N,\n    Function.Injective (liber51Position (L := L) base d) ∧\n      A = {x | ∃ i : Fin L, liber51Position base d i = x}\n\n/-- The minimum compares all valid steps for A, with a fresh choice of base. -/\ndef liber51LeastStep {N : Nat} (L : Nat) (A : Set (Fin N)) (d : Nat) : Prop :=\n  liber51ValidStep L A d ∧ ∀ e : Nat, liber51ValidStep L A e → d ≤ e\n\ndef liber51Gcds (N L : Nat) : Set Nat :=\n  {g | ∃ (A : Set (Fin N)) (d : Nat), liber51LeastStep L A d ∧ Nat.gcd d L = g}\n\n/-- Benjamin Liber, arXiv:2509.07926v2, Conjecture 5.1, p. 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n k : Nat, 0 < m → 0 < n → 0 < k → n < m → 3 ≤ n * k →\n    liber51Gcds (m * k) (n * k) = {g | 1 ≤ g ∧ g ≤ m ∧ g ∣ n * k}\n",
+    "state": "preparing",
+    "target_digest": "4df98deccde06569860fe5944909c2d1997d9a79e3ef83a0becb82958a5f84e8"
+  },
+  "target_id": "proposition"
+}
