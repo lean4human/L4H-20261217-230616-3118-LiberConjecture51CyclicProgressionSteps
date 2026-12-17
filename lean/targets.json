@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-230616-3118-LiberConjecture51CyclicProgressionSteps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4df98deccde06569860fe5944909c2d1997d9a79e3ef83a0becb82958a5f84e8",
+      "source": {
+        "revision": "821776c62a872af3220725874dd88bfe3666c1a6",
+        "path": "README.md",
+        "sha256": "ca32337d3febf36313795ec86d22401ef472779f4a369fe8d19862a118bc4f49",
+        "authors": [
+          "Benjamin Liber"
+        ],
+        "locator": "arXiv:2509.07926v2, Section 5, Conjecture 5.1, p. 12",
+        "prior_credit": "Benjamin Liber posed the conjecture and proved the specialization with the second parameter equal to one. The period bound is credited to Kenneth Berglund. Trureturing proved a counterexample in a cyclic group with twelve elements, where the alleged step would repeat a residue before eight positions."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every choice of positive integers $m,n,k$ with $m>n$ and $nk\\ge 3$, is $D(mk,nk)=\\{g\\in\\mathbb{Z}_{>0}:1\\le g\\le m,\\ g\\mid nk\\}$?",
+          "title": "Liber’s Conjecture 5.1 on cyclic progression steps",
+          "value": "The conjecture asks which greatest common divisors occur for the least steps of cyclic progressions. It extends a formula already known when the modulus is a multiple of the length. At modulus twelve and length eight, the proposed divisor two cannot occur because every relevant step repeats a residue before the end."
+        },
+        "zh": {
+          "statement": "对任意满足 $m>n$ 且 $nk\\ge 3$ 的正整数 $m,n,k$，是否总有 $D(mk,nk)=\\{g\\in\\mathbb{Z}_{>0}:1\\le g\\le m,\\ g\\mid nk\\}$？",
+          "title": "Liber 关于循环等差数列公差的猜想 5.1",
+          "value": "猜想询问循环等差数列的最小公差与长度的最大公约数可以取哪些值。它试图推广模数是长度整数倍时的公式。模数为十二、长度为八时，猜想给出的因数二无法出现，因为相应的公差会使两个位置重合。"
+        }
+      }
+    }
+  }
 }
